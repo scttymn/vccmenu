@@ -14,6 +14,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"runtime/debug"
 	"syscall"
 	"time"
 
@@ -151,6 +152,7 @@ func serve(ctx context.Context, cfg config.Config, logger *slog.Logger, listenin
 	server := &http.Server{Handler: a.Handler(), ReadHeaderTimeout: 10 * time.Second}
 	server.RegisterOnShutdown(a.Live.Close) // live streams end, so shutting down doesn't wait on them
 
+	debug.FreeOSMemory()
 	ln, err := net.Listen("tcp", cfg.Addr)
 	if err != nil {
 		return err

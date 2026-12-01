@@ -29,7 +29,7 @@ func newApp(t *testing.T) *app.App {
 	if err != nil {
 		t.Fatal(err)
 	}
-	signer := sign.Signer{Key: []byte("test-key")}
+	signer := sign.Signer{Key: []byte("test-signing-key-at-least-32-bytes")}
 	a := &app.App{DB: d, Log: slog.New(slog.NewTextHandler(io.Discard, nil)), Signer: signer, Jobs: q, Live: live.New(signer, live.Options{})}
 	if err := a.DefineJobs(); err != nil {
 		t.Fatal(err)
